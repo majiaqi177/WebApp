@@ -1,0 +1,21 @@
+[Unit]
+Description=SCUT Stationery Shop
+After=network.target mysql.service
+Requires=mysql.service
+
+[Service]
+User=stationery
+Group=stationery
+WorkingDirectory=/opt/stationery
+EnvironmentFile=/etc/stationery/shop.env
+ExecStart=/usr/bin/java -Xms96m -Xmx420m -jar /opt/stationery/shop.jar
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=25
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
