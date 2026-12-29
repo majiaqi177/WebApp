@@ -100,7 +100,7 @@ public class SalesController {
     String ship(@PathVariable String number, RedirectAttributes feedback) {
         try {
             orders.ship(number);
-            feedback.addFlashAttribute("message", "已处理发货，可查看模拟邮件。");
+            feedback.addFlashAttribute("message", "已处理发货，可查看发货通知。");
         } catch (IllegalArgumentException ex) {
             feedback.addFlashAttribute("error", ex.getMessage());
         }

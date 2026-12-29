@@ -13,7 +13,7 @@
       <label>结束日期<input type="date" name="to" th:value="${to}" required></label>
       <button type="submit">查询</button>
     </form>
-    <p class="muted">按模拟付款日期统计。</p>
+    <p class="muted">按付款日期统计。</p>
     <p th:if="${totals}" th:text="${'已付款订单 ' + totals.orders() + ' 笔，销售额 ¥' + totals.revenue()}"></p>
   </section>
   <th:block th:if="${totals}">

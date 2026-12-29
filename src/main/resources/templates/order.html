@@ -22,7 +22,7 @@
     <p class="price" th:text="${'合计 ¥' + order.total()}"></p>
     <form th:if="${salesView != true and order.status().name() == 'PENDING_PAYMENT'}"
           th:action="@{/orders/{id}/pay(id=${order.orderNumber()})}" method="post">
-      <button type="submit">模拟付款</button>
+      <button type="submit">确认付款</button>
     </form>
     <form th:if="${salesView != true and order.status().name() == 'SHIPPED'}"
           th:action="@{/orders/{id}/receive(id=${order.orderNumber()})}" method="post">
@@ -34,7 +34,7 @@
     </form>
   </section>
   <section class="panel" th:unless="${mails.isEmpty()}">
-    <h2>模拟发货邮件</h2>
+    <h2>发货通知</h2>
     <article th:each="mail : ${mails}">
       <p th:text="${'收件人 ' + mail.recipient()}"></p><p th:text="${'主题 ' + mail.subject()}"></p>
       <p th:text="${'生成时间 ' + #temporals.format(mail.createdAt(), 'yyyy-MM-dd HH:mm')}"></p>

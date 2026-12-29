@@ -68,7 +68,7 @@ public class PurchaseController {
     String pay(@PathVariable String number, Principal principal, RedirectAttributes feedback) {
         try {
             orders.pay(number, customer(principal).id());
-            feedback.addFlashAttribute("message", "模拟付款已处理。");
+            feedback.addFlashAttribute("message", "付款已确认。");
         } catch (IllegalArgumentException ex) {
             feedback.addFlashAttribute("error", ex.getMessage());
         }

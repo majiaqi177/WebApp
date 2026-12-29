@@ -107,7 +107,7 @@ public class OrderService {
             int changed = db.sql("UPDATE products SET stock = stock - ? WHERE id = ? AND active = TRUE AND stock >= ?")
                     .params(item.quantity(), item.productId(), item.quantity()).update();
             if (changed != 1) {
-                throw new IllegalArgumentException(item.productName() + " 库存不足或已下架，模拟付款未完成。");
+                throw new IllegalArgumentException(item.productName() + " 库存不足或已下架，付款未完成。");
             }
         }
         db.sql("INSERT INTO activity_log (account_id, event_type, detail) VALUES (?, 'PURCHASE', ?)")
