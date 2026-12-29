@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(pageTitle)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${pageTitle + ' · 华工文具店'}">华工文具店</title>
+  <link rel="stylesheet" th:href="@{/assets/shop.css}">
+</head>
+<body>
+<header th:fragment="header">
+  <div class="top wrap">
+    <a class="brand" th:href="@{/}">华工文具店</a>
+    <nav aria-label="主导航">
+      <a th:href="@{/}">商品</a>
+      <th:block th:if="${#authorization.expression('hasRole(''CUSTOMER'')')}">
+        <a th:href="@{/cart}">购物车</a><a th:href="@{/orders}">我的订单</a>
+      </th:block>
+      <a th:if="${#authorization.expression('hasRole(''SALES'')')}" th:href="@{/sales}">销售后台</a>
+      <th:block th:if="${#authorization.expression('isAnonymous()')}">
+        <a th:href="@{/login}">登录</a><a th:href="@{/register}">注册</a>
+      </th:block>
+      <form th:if="${#authorization.expression('isAuthenticated()')}" th:action="@{/logout}" method="post">
+        <button class="text-button" type="submit">退出</button>
+      </form>
+    </nav>
+  </div>
+</header>
+<footer th:fragment="footer"><div class="wrap">华工文具店 · 课程实验项目</div></footer>
+<section th:fragment="feedback" aria-live="polite">
+  <p class="notice" th:if="${message}" th:text="${message}"></p>
+  <p class="notice error" th:if="${error}" th:text="${error}"></p>
+</section>
+</body>
+</html>

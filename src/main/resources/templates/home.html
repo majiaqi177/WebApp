@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('商品')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="wrap">
+  <div class="heading">
+    <h1>商品目录</h1>
+    <form class="search" th:action="@{/}" method="get">
+      <input type="hidden" name="category" th:value="${category}">
+      <label class="visually-hidden" for="search">搜索商品</label>
+      <input id="search" name="q" placeholder="搜索商品名或规格" maxlength="100" th:value="${q}">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+  <nav class="categories" aria-label="商品分类">
+    <a th:href="@{/(q=${q})}" th:classappend="${category.isEmpty()} ? ' selected'">全部</a>
+    <a th:each="item : ${categories}" th:href="@{/(category=${item},q=${q})}"
+       th:text="${item}" th:classappend="${category == item} ? ' selected'"></a>
+  </nav>
+  <section th:replace="~{fragments :: feedback}"></section>
+  <p class="empty" th:if="${products.isEmpty()}">没有找到符合条件的商品。</p>
+  <div class="products">
+    <article class="product-card" th:each="p : ${products}">
+      <div class="product-info">
+        <span class="muted" th:text="${p.category()}"></span>
+        <h2><a th:href="@{/products/{id}(id=${p.id()})}" th:text="${p.name()}"></a></h2>
+        <p th:text="${p.specification()}"></p>
+        <div class="card-meta">
+          <strong class="price" th:text="${'¥' + p.price()}"></strong>
+          <span class="muted" th:text="${p.stock() == 0 ? '已售罄' : '库存 ' + p.stock()}"></span>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('注册')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="wrap">
+  <section class="panel form-panel">
+    <h1>注册顾客账号</h1>
+    <section th:replace="~{fragments :: feedback}"></section>
+    <form class="stack" th:action="@{/register}" method="post">
+      <label>用户名<input name="username" autocomplete="username" pattern="[a-zA-Z0-9_]{3,30}" th:value="${username}" required></label>
+      <label>电子邮箱<input name="email" type="email" autocomplete="email" maxlength="254" th:value="${email}" required></label>
+      <label>密码<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+      <button type="submit">注册</button>
+    </form>
+    <p>已有账号？<a th:href="@{/login}">登录</a></p>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

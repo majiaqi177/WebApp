@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light;
+  --paper: #f7f6f0;
+  --ink: #262c29;
+  --muted: #5c655e;
+  --green: #214a3b;
+  --line: #dadfd5;
+  --white: #fffefa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 "Inter", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+.wrap { width: min(1080px, calc(100% - 36px)); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); background: var(--white); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+.brand { font-size: 1.35rem; font-weight: 750; }
+nav, .search, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+nav form, .actions form { margin: 0; }
+a { color: var(--green); text-underline-offset: .2em; }
+nav a, .brand, .product-card h2 a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+main { flex: 1; padding: 34px 0 54px; }
+footer { padding: 18px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+h1 { margin: 0 0 16px; font-size: clamp(1.55rem, 4vw, 2rem); }
+h2 { margin: 0 0 12px; font-size: 1.1rem; }
+p { margin-block: 0 12px; }
+.heading, .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.heading h1 { margin: 0; }
+.categories { margin: 21px 0 24px; gap: 8px; }
+.categories a { display: inline-block; padding: 6px 13px; border-radius: 4px; border: 1px solid var(--line); }
+.categories .selected { color: white; background: var(--green); border-color: var(--green); }
+.products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.product-card, .panel { background: var(--white); border: 1px solid var(--line); border-radius: 7px; }
+.product-info { padding: 17px; }
+.product-info h2 { margin: 4px 0 8px; }
+.card-meta { border-top: 1px solid var(--line); padding-top: 11px; }
+.price { color: var(--green); font-size: 1.25rem; font-variant-numeric: tabular-nums; font-weight: 700; }
+.muted { color: var(--muted); font-size: .875rem; }
+button, .button, input, select, textarea { font: inherit; }
+button, .button {
+  display: inline-block; text-decoration: none; background: var(--green); color: white;
+  border: 1px solid var(--green); padding: 7px 13px; border-radius: 4px; cursor: pointer;
+}
+button:hover, .button:hover { background: #153729; text-decoration: none; }
+button.secondary, .button.secondary { color: var(--green); background: var(--white); }
+.text-button, .text-button:hover { border: 0; background: transparent; color: var(--green); padding: 0; }
+.text-button:hover { text-decoration: underline; }
+input, select, textarea { min-width: 0; padding: 7px 9px; border: 1px solid #aeb8ad; border-radius: 4px; background: white; color: var(--ink); }
+input[type=number] { width: 6rem; }
+label { display: grid; gap: 4px; }
+.stack { display: grid; gap: 14px; }
+.stack button { justify-self: start; }
+.panel { padding: 23px; margin-bottom: 20px; }
+.form-panel { max-width: 450px; margin-inline: auto; }
+.form-panel form { margin-bottom: 15px; }
+.detail { max-width: 680px; }
+.back { display: inline-block; margin-bottom: 12px; }
+.notice, .empty { padding: 10px 13px; background: #edf3e9; border-left: 3px solid #58735a; }
+.error { background: #fff0e8; border-color: #9d4327; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { background: #eef0e9; font-size: .875rem; white-space: nowrap; }
+td form { margin: 0; }
+.mail { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 720px) {
+  .products { grid-template-columns: repeat(2, 1fr); }
+  .top { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .panel { padding: 16px; }
+}
+@media (max-width: 390px) { .products { grid-template-columns: 1fr; } }

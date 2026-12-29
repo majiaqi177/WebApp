@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${product.name()})}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="wrap">
+  <a class="back" th:href="@{/}">← 商品目录</a>
+  <article class="panel detail">
+    <p class="muted" th:text="${product.category()}"></p>
+    <h1 th:text="${product.name()}"></h1>
+    <p th:text="${product.specification()}"></p>
+    <p th:text="${product.description()}"></p>
+    <p class="price" th:text="${'¥' + product.price()}"></p>
+    <p class="muted" th:text="${'库存 ' + product.stock()}"></p>
+  </article>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
