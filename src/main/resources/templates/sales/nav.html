@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<nav class="categories" aria-label="销售后台" th:fragment="links(current)">
+  <a th:href="@{/sales/reports}" th:classappend="${current == 'reports'} ? ' selected'">销售统计</a>
+  <a th:href="@{/sales/products}" th:classappend="${current == 'products'} ? ' selected'">商品管理</a>
+  <a th:href="@{/sales/orders}" th:classappend="${current == 'orders'} ? ' selected'">订单管理</a>
+  <a th:href="@{/sales/customers}" th:classappend="${current == 'customers'} ? ' selected'">客户管理</a>
+</nav>
+</html>

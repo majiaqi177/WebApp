@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('商品管理')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="wrap">
+  <div class="heading"><h1>商品管理</h1><a class="button" th:href="@{/sales/products/new}">添加商品</a></div>
+  <nav th:replace="~{sales/nav :: links('products')}"></nav>
+  <section th:replace="~{fragments :: feedback}"></section>
+  <div class="panel table-scroll"><table>
+    <thead><tr><th>商品</th><th>分类</th><th>价格</th><th>库存</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody><tr th:each="p : ${products}">
+      <td th:text="${p.name()}"></td><td th:text="${p.category()}"></td>
+      <td th:text="${'¥' + p.price()}"></td><td th:text="${p.stock()}"></td>
+      <td th:text="${p.active() ? '在售' : '已移除'}"></td>
+      <td><div class="actions">
+        <a th:href="@{/sales/products/{id}/edit(id=${p.id()})}">编辑</a>
+        <form th:action="@{/sales/products/{id}/availability(id=${p.id()})}" method="post">
+          <button class="text-button" type="submit" name="active" th:value="${!p.active()}"
+                  th:text="${p.active() ? '移除' : '重新上架'}"></button>
+        </form>
+      </div></td>
+    </tr></tbody>
+  </table></div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

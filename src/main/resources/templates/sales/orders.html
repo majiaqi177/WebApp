@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('订单管理')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="wrap">
+  <h1>订单管理</h1>
+  <nav th:replace="~{sales/nav :: links('orders')}"></nav>
+  <p class="empty" th:if="${orders.isEmpty()}">暂无订单。</p>
+  <div class="panel table-scroll" th:unless="${orders.isEmpty()}"><table>
+    <thead><tr><th>订单号</th><th>顾客</th><th>下单时间</th><th>状态</th><th>金额</th></tr></thead>
+    <tbody><tr th:each="order : ${orders}">
+      <td><a th:href="@{/sales/orders/{id}(id=${order.orderNumber()})}" th:text="${order.orderNumber()}"></a></td>
+      <td th:text="${order.customer()}"></td>
+      <td th:text="${#temporals.format(order.createdAt(), 'yyyy-MM-dd HH:mm')}"></td>
+      <td th:text="${order.status().label()}"></td>
+      <td th:text="${'¥' + order.total()}"></td>
+    </tr></tbody>
+  </table></div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

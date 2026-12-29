@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('客户管理')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="wrap">
+  <h1>客户管理</h1>
+  <nav th:replace="~{sales/nav :: links('customers')}"></nav>
+  <p class="empty" th:if="${customers.isEmpty()}">暂无顾客。</p>
+  <div class="panel table-scroll" th:unless="${customers.isEmpty()}"><table>
+    <thead><tr><th>用户名</th><th>邮箱</th><th>注册时间</th><th>状态</th></tr></thead>
+    <tbody><tr th:each="customer : ${customers}">
+      <td><a th:href="@{/sales/customers/{id}(id=${customer.id()})}" th:text="${customer.username()}"></a></td>
+      <td th:text="${customer.email()}"></td><td th:text="${#temporals.format(customer.createdAt(), 'yyyy-MM-dd HH:mm')}"></td>
+      <td th:text="${customer.enabled() ? '正常' : '已停用'}"></td>
+    </tr></tbody>
+  </table></div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

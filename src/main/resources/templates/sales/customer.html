@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('顾客详情')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="wrap">
+  <a class="back" th:href="@{/sales/customers}">← 客户管理</a>
+  <h1 th:text="${customer.username()}"></h1>
+  <section th:replace="~{fragments :: feedback}"></section>
+  <section class="panel">
+    <p th:text="${'邮箱 ' + customer.email()}"></p>
+    <p th:text="${customer.enabled() ? '账号正常' : '账号已停用'}"></p>
+    <form th:action="@{/sales/customers/{id}/availability(id=${customer.id()})}" method="post">
+      <button class="secondary" type="submit" name="enabled" th:value="${!customer.enabled()}"
+              th:text="${customer.enabled() ? '停用顾客账号' : '恢复顾客账号'}"></button>
+    </form>
+  </section>
+  <section class="panel table-scroll">
+    <h2>最近的浏览与购买记录</h2>
+    <p th:if="${activity.isEmpty()}">暂无记录。</p>
+    <table th:unless="${activity.isEmpty()}">
+      <thead><tr><th>时间</th><th>类型</th><th>内容</th></tr></thead>
+      <tbody><tr th:each="row : ${activity}">
+        <td th:text="${#temporals.format(row.createdAt(), 'yyyy-MM-dd HH:mm:ss')}"></td>
+        <td th:text="${row.label()}"></td><td th:text="${row.detail()}"></td>
+      </tr></tbody>
+    </table>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

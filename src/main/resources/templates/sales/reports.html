@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('销售统计')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="wrap">
+  <h1>销售统计</h1>
+  <nav th:replace="~{sales/nav :: links('reports')}"></nav>
+  <section th:replace="~{fragments :: feedback}"></section>
+  <section class="panel">
+    <form class="actions" th:action="@{/sales/reports}" method="get">
+      <label>开始日期<input type="date" name="from" th:value="${from}" required></label>
+      <label>结束日期<input type="date" name="to" th:value="${to}" required></label>
+      <button type="submit">查询</button>
+    </form>
+    <p class="muted">按模拟付款日期统计。</p>
+    <p th:if="${totals}" th:text="${'已付款订单 ' + totals.orders() + ' 笔，销售额 ¥' + totals.revenue()}"></p>
+  </section>
+  <th:block th:if="${totals}">
+    <section class="panel table-scroll">
+      <h2>每日销售</h2>
+      <p th:if="${daily.isEmpty()}">该日期范围内没有已付款订单。</p>
+      <table th:unless="${daily.isEmpty()}">
+        <thead><tr><th>日期</th><th>订单数</th><th>销售额</th></tr></thead>
+        <tbody><tr th:each="row : ${daily}"><td th:text="${row.day()}"></td><td th:text="${row.orders()}"></td>
+          <td th:text="${'¥' + row.revenue()}"></td></tr></tbody>
+      </table>
+    </section>
+    <section class="panel table-scroll">
+      <h2>商品销量</h2>
+      <p th:if="${productSales.isEmpty()}">暂无商品销量。</p>
+      <table th:unless="${productSales.isEmpty()}">
+        <thead><tr><th>商品</th><th>销量</th><th>销售额</th></tr></thead>
+        <tbody><tr th:each="row : ${productSales}"><td th:text="${row.productName()}"></td><td th:text="${row.units()}"></td>
+          <td th:text="${'¥' + row.revenue()}"></td></tr></tbody>
+      </table>
+    </section>
+  </th:block>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
