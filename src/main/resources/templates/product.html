@@ -12,6 +12,14 @@
     <p th:text="${product.description()}"></p>
     <p class="price" th:text="${'¥' + product.price()}"></p>
     <p class="muted" th:text="${'库存 ' + product.stock()}"></p>
+    <form class="actions" th:if="${product.stock() > 0 and #authorization.expression('hasRole(''CUSTOMER'')')}"
+          th:action="@{/cart/items/{id}(id=${product.id()})}" method="post">
+      <input type="hidden" name="increment" value="true">
+      <label>数量 <input type="number" name="quantity" value="1" min="1"
+                        th:max="${T(java.lang.Math).min(999, product.stock())}" required></label>
+      <button type="submit">加入购物车</button>
+    </form>
+    <a th:if="${product.stock() > 0 and #authorization.expression('isAnonymous()')}" th:href="@{/login}">登录后加入购物车</a>
   </article>
 </main>
 <footer th:replace="~{fragments :: footer}"></footer>

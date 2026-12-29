@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('购物车')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="wrap">
+  <h1>购物车</h1>
+  <section th:replace="~{fragments :: feedback}"></section>
+  <p class="empty" th:if="${lines.isEmpty()}">购物车是空的。<a th:href="@{/}">浏览商品</a></p>
+  <section class="panel" th:unless="${lines.isEmpty()}">
+    <div class="table-scroll"><table>
+      <thead><tr><th>商品</th><th>单价</th><th>数量</th><th>小计</th><th>操作</th></tr></thead>
+      <tbody><tr th:each="line : ${lines}">
+        <td><span th:text="${line.name()}"></span> <small th:unless="${line.active()}">已下架</small></td>
+        <td th:text="${'¥' + line.price()}"></td>
+        <td><form class="actions" th:action="@{/cart/items/{id}(id=${line.productId()})}" method="post">
+          <input type="number" name="quantity" aria-label="商品数量" min="1" max="999" th:value="${line.quantity()}" required>
+          <button type="submit" class="secondary">更新</button>
+        </form></td>
+        <td th:text="${'¥' + line.subtotal()}"></td>
+        <td><form th:action="@{/cart/items/{id}(id=${line.productId()})}" method="post">
+          <button type="submit" class="text-button" name="quantity" value="0">移除</button>
+        </form></td>
+      </tr></tbody>
+    </table></div>
+    <form class="actions" th:action="@{/orders}" method="post">
+      <strong class="price" th:text="${'合计 ¥' + total}"></strong><button type="submit">提交订单</button>
+    </form>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
